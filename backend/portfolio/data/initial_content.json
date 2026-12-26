@@ -1,0 +1,275 @@
+{
+  "profile": {
+    "telegram_username": "",
+    "role": "Backend & Full-stack Developer",
+    "hero1_ru": "Код, который",
+    "hero2_ru": "решает задачи.",
+    "hero_desc_ru": "Разрабатываю веб-приложения, API и инструменты автоматизации. Python, Go и Vue — от архитектуры до развёртывания.",
+    "approach_ru": "От идеи до работающего продукта",
+    "about_headline_ru": "Мне интересна не только разработка, но и то, как система устроена внутри.",
+    "about_desc_ru": "Я full-stack разработчик с фокусом на backend. Самостоятельно проектирую архитектуру, работаю с Python, Go и Vue, изучаю кибербезопасность и машинное обучение. Люблю практические задачи, где можно увидеть результат.",
+    "contact_title_ru": "Есть идея для проекта?",
+    "contact_desc_ru": "Напишите мне напрямую в Telegram, чтобы обсудить задачу, объём работ и детали сотрудничества.",
+    "hero1_en": "Code that",
+    "hero2_en": "solves problems.",
+    "hero_desc_en": "I build web applications, APIs and automation tools. Python, Go and Vue — from architecture to deployment.",
+    "approach_en": "From idea to working product",
+    "about_headline_en": "I care not only about building software, but about how it works under the hood.",
+    "about_desc_en": "I am a full-stack developer focused on backend systems. I design application architecture, work with Python, Go and Vue, and explore cybersecurity and machine learning. I enjoy practical tasks with tangible results.",
+    "contact_title_en": "Have a project in mind?",
+    "contact_desc_en": "Message me directly on Telegram to discuss your task, project scope and collaboration."
+  },
+  "projects": [
+    {
+      "slug": "phishing-detector",
+      "name": "Phishing URL Detector",
+      "type": "Security / Backend",
+      "theme": "security",
+      "stack": [
+        "Go",
+        "HTTP",
+        "TLS",
+        "RDAP"
+      ],
+      "ru": {
+        "short": "Сервис многоэтапного анализа ссылок и выявления признаков фишинга.",
+        "problem": "Неизвестная ссылка может вести на поддельную страницу. Задача проекта — собрать несколько независимых сигналов риска и объяснить результат проверки.",
+        "solution": "Backend на Go анализирует ссылку, репутацию, перенаправления, сертификат, возраст домена и содержимое HTML. Отдельные сигналы формируют итоговую оценку риска.",
+        "role": "Спроектировал архитектуру проверки, реализовал backend и настроил развёртывание на Render. Добавил массовую проверку URL.",
+        "features": [
+          "Проверка репутационных баз",
+          "Эвристический анализ URL и редиректов",
+          "SSL/TLS и возраст домена",
+          "Анализ HTML и оценка риска"
+        ],
+        "flow": [
+          "Входной URL",
+          "Репутация и эвристики",
+          "TLS / RDAP / HTML",
+          "Отчёт о риске"
+        ],
+        "note": "Оценка отражает обнаруженные признаки, но не гарантирует безопасность. Признаки недостаточной полноты анализа важны для интерпретации."
+      },
+      "en": {
+        "short": "A multi-stage URL analysis service that identifies phishing indicators.",
+        "problem": "An unknown link can lead to a fraudulent page. The project combines independent risk signals and explains the result.",
+        "solution": "A Go backend inspects URL structure, reputation, redirects, certificates, domain age and HTML. Individual signals contribute to a risk assessment.",
+        "role": "Designed the analysis architecture, implemented the backend and configured deployment on Render. Added batch URL scanning.",
+        "features": [
+          "Reputation database checks",
+          "URL heuristics and redirects",
+          "SSL/TLS and domain age",
+          "HTML inspection and risk scoring"
+        ],
+        "flow": [
+          "Input URL",
+          "Reputation and heuristics",
+          "TLS / RDAP / HTML",
+          "Risk report"
+        ],
+        "note": "The score reflects detected indicators but does not guarantee safety. Incomplete analysis must be considered when interpreting results."
+      }
+    },
+    {
+      "slug": "customer-classifier",
+      "name": "Customer Request Classifier",
+      "type": "Machine Learning / NLP",
+      "theme": "ml",
+      "stack": [
+        "Python",
+        "TF-IDF",
+        "LinearSVC",
+        "scikit-learn"
+      ],
+      "ru": {
+        "short": "Классификация текстовых обращений и распределение их по категориям.",
+        "problem": "Большой поток текстовых обращений занимает время операторов. Нужно автоматически выделять намерение клиента и учитывать неоднозначные запросы.",
+        "solution": "Пайплайн подготовки русскоязычного текста, векторизации TF-IDF, снижения размерности и классификации LinearSVC. В работе исследовались также кластеризация и альтернативные представления текста.",
+        "role": "Экспериментировал с представлениями текста и кластеризацией, обучал модели, сохранял артефакты и реализовывал пайплайн предсказаний.",
+        "features": [
+          "Обработка русскоязычного текста",
+          "TF-IDF и снижение размерности",
+          "Классификация обращений",
+          "Исследование многозначных запросов"
+        ],
+        "flow": [
+          "Обращение",
+          "Подготовка текста",
+          "Векторизация + модель",
+          "Категория"
+        ],
+        "note": "Качество модели зависит от размеченных данных и способа разделения выборки. Метрики не публикуются без независимой проверки."
+      },
+      "en": {
+        "short": "Text classification to route customer requests into meaningful categories.",
+        "problem": "High volumes of customer requests take operator time. The goal is to identify intent automatically and account for ambiguous messages.",
+        "solution": "A Russian-language text preprocessing pipeline using TF-IDF, dimensionality reduction and LinearSVC. Clustering and alternative text representations were also explored.",
+        "role": "Experimented with text representations and clustering, trained models, saved model artifacts and implemented the inference pipeline.",
+        "features": [
+          "Russian text preprocessing",
+          "TF-IDF and dimensionality reduction",
+          "Request classification",
+          "Ambiguous and multi-intent requests"
+        ],
+        "flow": [
+          "Request",
+          "Text preprocessing",
+          "Vectorization + model",
+          "Category"
+        ],
+        "note": "Model quality depends on labeled data and evaluation splits. Metrics are not published without independent verification."
+      }
+    },
+    {
+      "slug": "maincinema",
+      "name": "MainCinema",
+      "type": "Full-stack / Web",
+      "theme": "cinema",
+      "stack": [
+        "Django",
+        "DRF",
+        "Vue",
+        "JWT"
+      ],
+      "ru": {
+        "short": "Каталог фильмов с REST API, авторизацией и управлением контентом.",
+        "problem": "Нужно создать веб-приложение с удобным каталогом для пользователей и отдельным интерфейсом для управления фильмами.",
+        "solution": "Django и Django REST Framework обеспечивают API, авторизацию и хранение данных. Vue отображает каталог, страницы фильмов и профиль пользователя.",
+        "role": "Разрабатывал frontend и backend, интегрировал API, авторизацию и добавление фильмов через административную панель.",
+        "features": [
+          "Каталог и страницы фильмов",
+          "Фильмы с несколькими жанрами",
+          "Регистрация и JWT-авторизация",
+          "Управление контентом в Django Admin"
+        ],
+        "flow": [
+          "Vue interface",
+          "REST API / JWT",
+          "Django",
+          "База данных"
+        ],
+        "note": "Учебный full-stack проект, демонстрирующий интеграцию frontend и backend."
+      },
+      "en": {
+        "short": "A movie catalogue with a REST API, authentication and content management.",
+        "problem": "Build a web application with a friendly catalogue and a separate interface for managing movies.",
+        "solution": "Django and Django REST Framework provide APIs, authentication and data storage. Vue renders the catalogue, movie details and account pages.",
+        "role": "Developed frontend and backend, integrated APIs, authentication and movie management through the admin panel.",
+        "features": [
+          "Catalogue and movie detail pages",
+          "Multiple genres per movie",
+          "Registration and JWT authentication",
+          "Content management in Django Admin"
+        ],
+        "flow": [
+          "Vue interface",
+          "REST API / JWT",
+          "Django",
+          "Database"
+        ],
+        "note": "A learning full-stack project demonstrating frontend and backend integration."
+      }
+    }
+  ],
+  "services": [
+    {
+      "slug": "web-applications",
+      "order": 0,
+      "icon": "web",
+      "stack": "Django / Vue",
+      "ru": {
+        "title": "Веб-приложения",
+        "desc": "Сайты, каталоги и внутренние веб-сервисы. Интерфейс, серверная логика и управление контентом."
+      },
+      "en": {
+        "title": "Web applications",
+        "desc": "Websites, catalogues and internal web tools. Interface, backend logic and content management."
+      }
+    },
+    {
+      "slug": "backend-api",
+      "order": 1,
+      "icon": "api",
+      "stack": "Python / Go",
+      "ru": {
+        "title": "Backend и API",
+        "desc": "REST API, интеграции, обработка данных и системная логика с вниманием к архитектуре."
+      },
+      "en": {
+        "title": "Backend & APIs",
+        "desc": "REST APIs, integrations, data processing and server logic with attention to architecture."
+      }
+    },
+    {
+      "slug": "automation",
+      "order": 2,
+      "icon": "automation",
+      "stack": "Python / NLP",
+      "ru": {
+        "title": "Автоматизация",
+        "desc": "Скрипты и инструменты для повторяющихся процессов, анализа данных и обработки запросов."
+      },
+      "en": {
+        "title": "Automation",
+        "desc": "Scripts and tools for repetitive workflows, data analysis and request processing."
+      }
+    }
+  ],
+  "skills": [
+    {
+      "category": "backend",
+      "name": "Python",
+      "order": 0
+    },
+    {
+      "category": "backend",
+      "name": "Go",
+      "order": 1
+    },
+    {
+      "category": "backend",
+      "name": "Django",
+      "order": 2
+    },
+    {
+      "category": "backend",
+      "name": "REST API",
+      "order": 3
+    },
+    {
+      "category": "frontend",
+      "name": "Vue.js",
+      "order": 0
+    },
+    {
+      "category": "frontend",
+      "name": "Nuxt",
+      "order": 1
+    },
+    {
+      "category": "frontend",
+      "name": "HTML / CSS",
+      "order": 2
+    },
+    {
+      "category": "tools",
+      "name": "Git",
+      "order": 0
+    },
+    {
+      "category": "tools",
+      "name": "Linux",
+      "order": 1
+    },
+    {
+      "category": "tools",
+      "name": "Docker",
+      "order": 2
+    },
+    {
+      "category": "tools",
+      "name": "Nginx",
+      "order": 3
+    }
+  ]
+}

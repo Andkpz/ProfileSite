@@ -1,0 +1,20 @@
+[
+{
+  "model": "portfolio.article",
+  "fields": {
+    "slug": "django-nuxt-portfolio",
+    "title_ru": "От черновика до главной страницы: как работают Django и Nuxt",
+    "title_en": "From draft to homepage: how Django and Nuxt work together",
+    "summary_ru": "Что происходит после нажатия «Сохранить» в админке? Разберём путь этой статьи от записи в базе до карточки в браузере.",
+    "summary_en": "What happens when you click Save in Django admin? Follow this article from a database row to a card in the browser.",
+    "body_ru": "Представьте, что вы закончили статью в пятницу, а выпустить её хотите в понедельник в 9 утра. В этом портфолио достаточно указать дату и время, поставить галочку «Публиковать» и сохранить запись. Что заставит сайт показать статью в нужный момент?\n\n## Решение принимает Django\n\nПри каждом запросе к публичному API сервер заново проверяет два условия. Вот весь фильтр из проекта:\n\n```python\ndef published_articles():\n    return Article.objects.filter(\n        is_published=True,\n        published_at__lte=timezone.now(),\n    )\n```\n\nСуффикс **lte** означает «меньше или равно». В 8:59 запись ещё не попадёт в выборку. В 9:00 первый же запрос вернёт статью. Для этого не нужно запускать отдельную задачу по расписанию.\n\nЭтот же фильтр работает при запросе по прямой ссылке. Даже если кто-то угадает адрес черновика, до публикации сервер ответит **404**.\n\n## Как Nuxt собирает главную\n\nNuxt запрашивает данные портфолио через внутренний маршрут `/api/portfolio`. Django уже отсортировал статьи по дате, начиная с самой свежей. На главной остаётся выбрать первые три:\n\n```js\nconst latest = portfolio.articles.slice(0, 3)\n```\n\nДля карточки достаточно заголовка, анонса и времени чтения. Полный текст приходит отдельным запросом при открытии статьи. Поэтому длинные примеры кода из блога не увеличивают размер ответа для главной страницы.\n\n## Как проверить публикацию\n\nОткройте главную в соседней вкладке до назначенного времени. В 9:00 обновите её. Появится новая карточка, а если это первая статья, то и пункт «Статьи» в меню.\n\nЕсть тонкость: уже открытая страница сама по часам не обновится. Время публикации определяет, что сервер вернёт **при следующем запросе**.",
+    "body_en": "Suppose you finish a post on Friday and want it to go live at 9 am on Monday. In this portfolio, you set the date and time, enable publication and save the post. What makes it appear on Monday morning?\n\n## Django decides what is public\n\nEvery request to the public API checks two conditions. Here is the filter used by this project:\n\n```python\ndef published_articles():\n    return Article.objects.filter(\n        is_published=True,\n        published_at__lte=timezone.now(),\n    )\n```\n\nThe **lte** suffix means “less than or equal to”. At 8:59 the query excludes the post. The first request at 9:00 returns it. No scheduled job is needed.\n\nThe same filter applies to direct links. Even if someone guesses the URL of a draft, the server returns **404** until publication.\n\n## How Nuxt builds the homepage\n\nNuxt requests portfolio data through the internal `/api/portfolio` route. Django has already sorted the posts by publication date, newest first. The homepage takes the first three:\n\n```js\nconst latest = portfolio.articles.slice(0, 3)\n```\n\nThe card needs a title, a summary and an estimated reading time. The full text arrives in a separate request when you open the article. Long code samples in blog posts therefore add no weight to the homepage response.\n\n## How to check publication\n\nOpen the homepage in another tab before the scheduled time. Refresh it at 9 am. You should see a new card. If this is the first post, an Articles link will also appear in the navigation.\n\nOne detail matters here. An open tab will not update itself when the clock strikes nine. The publication time determines what the server returns **on the next request**.",
+    "cover": "",
+    "category": "Веб-разработка",
+    "category_en": "Web development",
+    "tags": "Django, Nuxt, REST API",
+    "published_at": "2026-12-26T21:54:50.516Z",
+    "is_published": true
+  }
+}
+]
