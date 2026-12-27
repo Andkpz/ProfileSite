@@ -16,5 +16,37 @@
     "published_at": "2026-12-26T21:54:50.516Z",
     "is_published": true
   }
-}
+},
+  {
+    "model": "portfolio.article",
+    "fields": {
+      "slug": "nuxt-seo-check",
+      "title_ru": "Как проверить SEO двуязычного сайта на Nuxt",
+      "title_en": "How to check SEO on a bilingual Nuxt site",
+      "summary_ru": "У страницы правильный заголовок, но поисковик получает ссылку на localhost. Разберём, где искать ошибку и как проверить обе языковые версии.",
+      "summary_en": "The page title looks right, yet the canonical URL points to localhost. Find the setting behind it and check both languages.",
+      "category": "Поисковая оптимизация",
+      "category_en": "Search optimization",
+      "tags": "Nuxt, SEO, hreflang",
+      "body_ru": "Откройте страницу проекта и выберите в браузере «Просмотреть исходный код страницы». Найдите `rel=\"canonical\"`. Этот адрес подсказывает поисковику, какую версию страницы считать основной. Если после публикации там остался localhost, проверьте настройки сервера.\n\n## Один домен, два адреса\n\nВ этом портфолио Nuxt берёт домен из переменной окружения. Задайте её перед запуском сервера, заменив пример своим доменом.\n\n```bash\nexport NUXT_PUBLIC_SITE_URL=https://example.com\nnpm run start\n```\n\nРусский и английский тексты рассчитаны на разные аудитории. У каждого перевода свой основной адрес.\n\n| Язык | Путь в canonical |\n| --- | --- |\n| Русский | /projects/maincinema |\n| Английский | /en/projects/maincinema |\n\n## Как проверить связь переводов\n\nНайдите в исходном коде обеих страниц атрибуты `hreflang`. Ссылка с меткой ru должна вести на русский разбор MainCinema, а en — на английский. Если обе ведут на главную, при переключении языка исчезнет контекст проекта.\n\nВ конце откройте `/robots.txt` и перейдите по ссылке Sitemap. Проверьте, что карта сайта содержит оба адреса проекта на вашем домене.",
+      "body_en": "Open a project page, choose View Page Source and search for `rel=\"canonical\"`. This URL tells search engines which version of the page you prefer. If it still points to localhost after deployment, check the server configuration.\n\n## One domain, two URLs\n\nThis portfolio reads its domain from a Nuxt environment variable. Replace the example domain with yours before starting the server.\n\n```bash\nexport NUXT_PUBLIC_SITE_URL=https://example.com\nnpm run start\n```\n\nEach translation serves a distinct audience and has its own canonical URL.\n\n| Language | Canonical path |\n| --- | --- |\n| Russian | /projects/maincinema |\n| English | /en/projects/maincinema |\n\n## Check the translation links\n\nFind the `hreflang` attributes in the source of both pages. The ru link should lead to the Russian MainCinema case study and en to the English one. Links to the homepage would lose the project context.\n\nFinally, open `/robots.txt` and follow the Sitemap link. Check that the sitemap lists both project URLs on your domain.",
+      "is_published": true
+    }
+  },
+  {
+    "model": "portfolio.article",
+    "fields": {
+      "slug": "django-gallery-queries",
+      "title_ru": "Почему галерея из девяти фото обходится двумя запросами к базе",
+      "title_en": "How to load a nine-photo gallery with two database queries",
+      "summary_ru": "Три проекта, по три снимка у каждого. Посчитаем запросы Django ORM и проверим результат автоматическим тестом.",
+      "summary_en": "Three projects, three screenshots each. Count Django ORM queries and keep the result stable with a regression test.",
+      "category": "Бэкенд",
+      "category_en": "Backend",
+      "tags": "Python, Django, ORM",
+      "body_ru": "У каждого проекта есть список фотографий. Сериализатор проходит по проектам и для каждого вызывает `project.photos.all()`. Если загрузить только проекты, Django выполнит один запрос за списком и ещё по одному за фотографиями каждого проекта.\n\n## Откуда берутся четыре запроса\n\nПри трёх проектах это четыре обращения к базе. При ста — уже сто одно. Число запросов зависит от количества проектов, даже если у некоторых нет снимков.\n\nВ портфолио связь с фотографиями загружается заранее.\n\n```python\nprojects = Project.objects.filter(\n    is_published=True\n).prefetch_related(\"photos\")\n```\n\nПервый запрос получает проекты. Второй выбирает фотографии для всех найденных проектов. Django группирует их в памяти, поэтому сериализатор может читать готовые списки.\n\n## Проверка в Django TestCase\n\nДля теста подготовьте три опубликованных проекта с тремя снимками у каждого. Создайте queryset внутри проверяемого блока, чтобы результат прошлого вызова не повлиял на подсчёт.\n\n```python\nwith self.assertNumQueries(2):\n    projects = Project.objects.filter(\n        is_published=True\n    ).prefetch_related(\"photos\")\n    sizes = [len(p.photos.all()) for p in projects]\n\nself.assertEqual(sizes, [3, 3, 3])\n```\n\nЭти два запроса дают список записей о фотографиях. Сами файлы браузер загружает отдельно. Если страница по-прежнему открывается медленно, посмотрите размер изображений на вкладке Network.",
+      "body_en": "Each project has a list of photos. The serializer calls `project.photos.all()` for each project. Loading just the projects costs one query for the list and one more per project to retrieve its photos.\n\n## Where the four queries come from\n\nThree projects take four queries. A hundred take 101. Even projects without screenshots contribute to the total.\n\nThe portfolio fetches the related records in advance.\n\n```python\nprojects = Project.objects.filter(\n    is_published=True\n).prefetch_related(\"photos\")\n```\n\nThe first query retrieves the projects. The second retrieves the photos for all matching projects. Django groups them in memory so the serializer can reuse each list.\n\n## Verify the count in a Django TestCase\n\nPrepare three published projects with three photos each. Create the queryset inside the assertion block to avoid reusing cached results from an earlier call.\n\n```python\nwith self.assertNumQueries(2):\n    projects = Project.objects.filter(\n        is_published=True\n    ).prefetch_related(\"photos\")\n    sizes = [len(p.photos.all()) for p in projects]\n\nself.assertEqual(sizes, [3, 3, 3])\n```\n\nThe two queries retrieve photo records. The browser downloads the actual files separately. If the page still feels slow, inspect the image sizes in the Network tab.",
+      "is_published": true
+    }
+  }
 ]

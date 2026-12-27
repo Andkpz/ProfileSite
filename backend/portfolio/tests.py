@@ -81,10 +81,24 @@ class PortfolioAPITests(TestCase):
         self.assertEqual(self.client.get("/admin/portfolio/project/").status_code, 200)
         self.assertEqual(self.client.get("/admin/portfolio/profile/1/change/").status_code, 200)
 
+    def test_sample_articles(self):
+        from .models import Article
+        posts = self.client.get("/api/v1/portfolio/").json()["articles"]
+        self.assertEqual(len(posts), 3)
+        for post in posts:
+            detail = self.client.get(f"/api/v1/articles/{post['slug']}/").json()
+            for lang in ("ru", "en"):
+                self.assertIn("<h2>", detail[lang]["html"])
+        Article.objects.update(is_published=False)
+        call_command("seed_portfolio", articles=True)
+        self.assertEqual(Article.objects.count(), 3)
+        self.assertFalse(Article.objects.filter(is_published=True).exists())
+
     def test_article_visibility_and_markdown(self):
         from .models import Article
         from django.utils import timezone
         from datetime import timedelta
+        Article.objects.update(is_published=False)
         post = Article.objects.create(slug="sample", body_ru="**ok** <script>alert(1)</script>")
         url = "/api/v1/articles/sample/"
         self.assertEqual(self.client.get(url).status_code, 404)

@@ -1,20 +1,30 @@
 from django.core.files import File
 import json
+from datetime import timedelta
+from django.utils import timezone
 from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from portfolio.models import Profile, Project, Service, Skill
+from portfolio.models import Article, Profile, Project, Service, Skill
 
 class Command(BaseCommand):
     help = "Add original portfolio content without overwriting existing records."
 
     def add_arguments(self, parser):
+        parser.add_argument("--articles", action="store_true", help="Add missing sample articles")
         parser.add_argument("--screenshots", action="store_true", help="Fill missing GitHub links and screenshots on existing projects")
 
     @transaction.atomic
     def handle(self, *args, **options):
         data = json.loads((Path(__file__).resolve().parents[2] / "data" / "initial_content.json").read_text(encoding="utf-8"))
-        Profile.objects.get_or_create(pk=1, defaults=data["profile"])
+        _, new_profile = Profile.objects.get_or_create(pk=1, defaults=data["profile"])
+        if options["articles"] or (new_profile and not Article.objects.exists()):
+            fixture = Path(__file__).resolve().parents[2] / "fixtures" / "example_article.json"
+            now = timezone.now()
+            for days, example in enumerate(json.loads(fixture.read_text(encoding="utf-8"))):
+                fields = example["fields"]
+                fields["published_at"] = now - timedelta(days=days)
+                Article.objects.get_or_create(slug=fields.pop("slug"), defaults=fields)
         for i, project in enumerate(data["projects"]):
             fields = {k: v for k, v in project.items() if k not in ("slug", "ru", "en")}
             for lang in ("ru", "en"):
