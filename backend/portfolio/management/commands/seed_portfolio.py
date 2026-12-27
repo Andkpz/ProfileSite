@@ -26,10 +26,21 @@ class Command(BaseCommand):
                 if not obj.github_url:
                     obj.github_url = project["github_url"]
                     obj.save(update_fields=["github_url"])
-                if obj.github_url == project["github_url"] and not obj.image_url and not obj.photos.exists():
-                    path = Path(__file__).resolve().parents[2] / "data" / "screens" / f"{repo}.png"
-                    with path.open("rb") as source:
-                        obj.photos.create(image=File(source, name=path.name))
+                if obj.github_url == project["github_url"] and not obj.image_url:
+                    folder = Path(__file__).resolve().parents[2] / "data" / "screens"
+                    paths = [folder / f"{repo}{suffix}.png" for suffix in ("", "-2", "-3")]
+                    photos = list(obj.photos.all())
+                    if len(photos) >= len(paths):
+                        continue
+                    # Only extend an unchanged gallery from an earlier seed.
+                    for photo, path in zip(photos, paths):
+                        with photo.image.open("rb") as current:
+                            if current.read(path.stat().st_size + 1) != path.read_bytes():
+                                break
+                    else:
+                        for order, path in enumerate(paths[len(photos):], start=len(photos)):
+                            with path.open("rb") as source:
+                                obj.photos.create(image=File(source, name=path.name), order=order)
         for service in data["services"]:
             fields = {k: v for k, v in service.items() if k not in ("slug", "ru", "en")}
             for lang in ("ru", "en"):
