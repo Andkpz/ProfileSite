@@ -84,6 +84,7 @@ class Service(models.Model):
     desc_ru = models.TextField("Описание (RU)")
     desc_en = models.TextField("Description (EN)")
     stack = models.CharField("Технологии", max_length=120, blank=True)
+    price_from = models.PositiveIntegerField("Цена от, ₽", null=True, blank=True)
     icon = models.CharField("Значок", max_length=20, choices=ICONS, default="web")
     order = models.PositiveIntegerField(default=0)
     is_published = models.BooleanField(default=True)

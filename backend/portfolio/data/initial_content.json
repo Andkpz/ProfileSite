@@ -1,23 +1,23 @@
 {
   "profile": {
-    "telegram_username": "",
-    "role": "Backend & Full-stack Developer",
-    "hero1_ru": "Код, который",
-    "hero2_ru": "решает задачи.",
-    "hero_desc_ru": "Разрабатываю веб-приложения, API и инструменты автоматизации. Python, Go и Vue — от архитектуры до развёртывания.",
-    "approach_ru": "От идеи до работающего продукта",
-    "about_headline_ru": "Мне интересна не только разработка, но и то, как система устроена внутри.",
-    "about_desc_ru": "Я full-stack разработчик с фокусом на backend. Самостоятельно проектирую архитектуру, работаю с Python, Go и Vue, изучаю кибербезопасность и машинное обучение. Люблю практические задачи, где можно увидеть результат.",
-    "contact_title_ru": "Есть идея для проекта?",
-    "contact_desc_ru": "Напишите мне напрямую в Telegram, чтобы обсудить задачу, объём работ и детали сотрудничества.",
-    "hero1_en": "Code that",
-    "hero2_en": "solves problems.",
-    "hero_desc_en": "I build web applications, APIs and automation tools. Python, Go and Vue — from architecture to deployment.",
-    "approach_en": "From idea to working product",
-    "about_headline_en": "I care not only about building software, but about how it works under the hood.",
-    "about_desc_en": "I am a full-stack developer focused on backend systems. I design application architecture, work with Python, Go and Vue, and explore cybersecurity and machine learning. I enjoy practical tasks with tangible results.",
-    "contact_title_en": "Have a project in mind?",
-    "contact_desc_en": "Message me directly on Telegram to discuss your task, project scope and collaboration."
+    "telegram_username": "@WABBILITY",
+    "role": "Частный веб-разработчик",
+    "hero1_ru": "Создаю сайты и",
+    "hero2_ru": "Telegram-ботов для бизнеса",
+    "hero_desc_ru": "Помогаю малому бизнесу и стартапам рассказать об услугах, собрать первые заявки и автоматизировать запись клиентов. Работаю напрямую с вами от идеи до запуска.",
+    "approach_ru": "Как заявка с сайта попадает в Telegram",
+    "about_headline_ru": "Вы общаетесь напрямую с разработчиком",
+    "about_desc_ru": "Я сам обсуждаю с вами задачу, пишу код и запускаю проект. Если вы только проверяете спрос, предложу начать с одной страницы и формы заявки. Каталог или онлайн-запись можно добавить позже.",
+    "contact_title_ru": "Обсудим ваш проект?",
+    "contact_desc_ru": "Напишите, чем вы занимаетесь и что должен уметь сайт или бот. Если есть примеры, пришлите ссылки. Предложу подходящий вариант и оценю стоимость и сроки.",
+    "hero1_en": "I build websites and",
+    "hero2_en": "Telegram bots for businesses",
+    "hero_desc_en": "I help small businesses and startups showcase their services, collect leads and automate bookings. You work directly with me from the first conversation to launch.",
+    "approach_en": "From your website to Telegram",
+    "about_headline_en": "Work directly with the developer",
+    "about_desc_en": "I plan, build and launch your project myself. If you’re testing demand, I’ll suggest starting with a single page and an enquiry form. We can add a catalogue or online booking later.",
+    "contact_title_en": "What would you like to build?",
+    "contact_desc_en": "Tell me about your business and what your website or bot should do. Send links to examples you like. I’ll suggest an approach and estimate the cost and timeline."
   },
   "projects": [
     {
@@ -179,43 +179,46 @@
       "slug": "web-applications",
       "order": 0,
       "icon": "web",
-      "stack": "Django / Vue",
+      "stack": "",
       "ru": {
-        "title": "Веб-приложения",
-        "desc": "Сайты, каталоги и внутренние веб-сервисы. Интерфейс, серверная логика и управление контентом."
+        "title": "Лендинг",
+        "desc": "Одна страница для запуска рекламы или проверки спроса. Покажу преимущества продукта и добавлю форму для сбора заявок."
       },
       "en": {
-        "title": "Web applications",
-        "desc": "Websites, catalogues and internal web tools. Interface, backend logic and content management."
-      }
+        "title": "Landing page",
+        "desc": "Test demand or launch a campaign with a single page that explains your offer and captures enquiries."
+      },
+      "price_from": 8000
     },
     {
       "slug": "backend-api",
       "order": 1,
       "icon": "api",
-      "stack": "Python / Go",
+      "stack": "",
       "ru": {
-        "title": "Backend и API",
-        "desc": "REST API, интеграции, обработка данных и системная логика с вниманием к архитектуре."
+        "title": "Сайт компании",
+        "desc": "Отдельные страницы для услуг, цен, примеров работ и контактов. Вы сможете сами обновлять тексты и фотографии."
       },
       "en": {
-        "title": "Backend & APIs",
-        "desc": "REST APIs, integrations, data processing and server logic with attention to architecture."
-      }
+        "title": "Company website",
+        "desc": "Give services, prices, past work and contacts their own pages. Update text and photos yourself."
+      },
+      "price_from": 15000
     },
     {
       "slug": "automation",
       "order": 2,
       "icon": "automation",
-      "stack": "Python / NLP",
+      "stack": "",
       "ru": {
-        "title": "Автоматизация",
-        "desc": "Скрипты и инструменты для повторяющихся процессов, анализа данных и обработки запросов."
+        "title": "Telegram-бот",
+        "desc": "Бот ответит на частые вопросы, поможет выбрать услугу и отправит вам заявку на запись."
       },
       "en": {
-        "title": "Automation",
-        "desc": "Scripts and tools for repetitive workflows, data analysis and request processing."
-      }
+        "title": "Telegram bot",
+        "desc": "Answer common questions, guide customers through your services and receive booking requests in Telegram."
+      },
+      "price_from": 5000
     }
   ],
   "skills": [

@@ -3,34 +3,38 @@ export const routeFor = (lang: Lang, path = '/') => (lang === 'en' ? '/en' : '')
 export const copy = {
   "ru": {
     "nav": [
-      "Проекты",
       "Услуги",
+      "Проекты",
       "Обо мне"
     ],
     "contact": "Обсудить проект",
     "view": "Смотреть работы",
     "focus": "Backend · Web · Automation",
-    "works": "Избранные проекты",
-    "worksDesc": "От информационной безопасности до машинного обучения и full-stack разработки.",
+    "works": "Примеры работ",
+    "worksDesc": "Посмотрите интерфейсы моих учебных и личных проектов. В каждом примере я объясняю задачу и показываю, как её решил.",
     "case": "О проекте",
     "demo": "Концепт интерфейса",
-    "serviceTitle": "Чем могу помочь",
-    "serviceDesc": "Технические решения для небольших команд и бизнеса.",
+    "serviceTitle": "Услуги и цены",
+    "serviceDesc": "Цены указаны для базовой версии. До начала работы согласуем функции, сроки и итоговую стоимость.",
     "about": "Обо мне",
     "skills": "Технологии",
-    "process": "Как я работаю",
+    "process": "Как проходит разработка",
     "steps": [
       [
-        "Понимаю задачу",
-        "Уточняю цель, требования и ограничения."
+        "Знакомство",
+        "Расскажите о бизнесе и о том, что хотите упростить для клиентов."
       ],
       [
-        "Проектирую решение",
-        "Выбираю архитектуру и подходящие инструменты."
+        "Согласование",
+        "Предложу структуру, перечислю функции и согласую с вами цену и сроки."
       ],
       [
-        "Разрабатываю и проверяю",
-        "Реализую функциональность, тестирую и готовлю к запуску."
+        "Разработка",
+        "Покажу рабочую версию, соберу ваши замечания и внесу правки."
+      ],
+      [
+        "Запуск",
+        "Проверю работу на телефоне и компьютере, размещу проект на сервере и покажу, как им пользоваться."
       ]
     ],
     "telegramPlaceholder": "@your_username",
@@ -44,38 +48,86 @@ export const copy = {
     "features": "Функциональность",
     "architecture": "Архитектура",
     "next": "Следующий проект",
-    "talk": "Обсудить похожую задачу"
+    "talk": "Обсудить похожую задачу",
+    "faqTitle": "Частые вопросы",
+    "faq": [
+      [
+        "Как узнать точную стоимость?",
+        "Пришлите список нужных страниц и функций. Я уточню детали и посчитаю стоимость до начала работы."
+      ],
+      [
+        "Можно начать без технического задания?",
+        "Да. Опишите задачу своими словами. Например, «хочу принимать заявки на пробные занятия из соцсетей»."
+      ],
+      [
+        "Сайт будет работать на телефоне?",
+        "Да, я адаптирую страницы для смартфонов, планшетов и компьютеров."
+      ],
+      [
+        "Можно получать заявки в Telegram?",
+        "Да, подключу форму к Telegram. После отправки заявки вы получите сообщение с данными, которые оставил клиент."
+      ],
+      [
+        "Домен и хостинг входят в цену?",
+        "Обычно они оплачиваются отдельно. Помогу выбрать тариф и заранее уточню расходы на продление."
+      ]
+    ],
+    "benefits": [
+      "Прямой контакт",
+      "Цена до старта",
+      "Показ до запуска"
+    ],
+    "flow": [
+      [
+        "Клиент",
+        "Выбирает услугу"
+      ],
+      [
+        "Форма на сайте",
+        "Имя и телефон"
+      ],
+      [
+        "Telegram",
+        "Вы получаете заявку"
+      ]
+    ],
+    "flowTitle": "Запись на услугу",
+    "seo": "Разработка сайтов и Telegram-ботов на заказ | Частный веб-разработчик"
   },
   "en": {
     "nav": [
-      "Projects",
       "Services",
+      "Projects",
       "About"
     ],
     "contact": "Discuss a project",
     "view": "Explore my work",
     "focus": "Backend · Web · Automation",
-    "works": "Selected projects",
-    "worksDesc": "From information security to machine learning and full-stack development.",
+    "works": "Sample projects",
+    "worksDesc": "Explore my personal and learning projects. Each case study shows the interface, the problem and how I solved it.",
     "case": "Project details",
     "demo": "Interface concept",
-    "serviceTitle": "How I can help",
-    "serviceDesc": "Technical solutions for small teams and businesses.",
+    "serviceTitle": "Services and pricing",
+    "serviceDesc": "Prices cover the basic version. We’ll agree on features, timing and the total cost before work begins.",
     "about": "About me",
     "skills": "Tech stack",
-    "process": "How I work",
+    "process": "How we’ll work together",
     "steps": [
       [
-        "Understand the task",
-        "Clarify goals, requirements and constraints."
+        "Introduction",
+        "Tell me about your business and what you want to make easier for customers."
       ],
       [
-        "Design the solution",
-        "Choose architecture and suitable tools."
+        "Scope",
+        "We’ll agree on the structure, features, fee and timeline."
       ],
       [
-        "Build and validate",
-        "Implement, test and prepare for launch."
+        "Development",
+        "Review a working version and share your feedback so I can make changes."
+      ],
+      [
+        "Launch",
+        "I’ll test on mobile and desktop, deploy the project and show you how to use it."
       ]
     ],
     "telegramPlaceholder": "@your_username",
@@ -89,6 +141,50 @@ export const copy = {
     "features": "Features",
     "architecture": "Architecture",
     "next": "Next project",
-    "talk": "Discuss a similar task"
+    "talk": "Discuss a similar task",
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      [
+        "How do I get a quote?",
+        "Send me the pages and features you need. I’ll clarify the details and quote the total before we start."
+      ],
+      [
+        "Do I need a written brief?",
+        "No. Start with a simple goal, such as collecting trial lesson bookings from social media."
+      ],
+      [
+        "Will the site work on mobile?",
+        "Yes. I adapt the layout for phones, tablets and desktops."
+      ],
+      [
+        "Can I receive enquiries in Telegram?",
+        "Yes. I can connect your form to Telegram so each submission sends you a message with the customer’s details."
+      ],
+      [
+        "Are hosting and a domain included?",
+        "These usually cost extra. I’ll help you choose a plan and check renewal fees upfront."
+      ]
+    ],
+    "benefits": [
+      "Direct contact",
+      "Upfront pricing",
+      "Preview before launch"
+    ],
+    "flow": [
+      [
+        "Customer",
+        "Chooses a service"
+      ],
+      [
+        "Booking form",
+        "Name and phone"
+      ],
+      [
+        "Telegram",
+        "You receive the request"
+      ]
+    ],
+    "flowTitle": "Service booking",
+    "seo": "Custom websites and Telegram bots | Freelance web developer"
   }
 }

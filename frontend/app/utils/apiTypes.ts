@@ -15,7 +15,7 @@ export type Project = {
   ru: ProjectContent; en: ProjectContent
 }
 export type Service = {
-  slug: string; icon: 'web'|'api'|'automation'; stack: string
+  slug: string; icon: 'web'|'api'|'automation'; stack: string; price_from: number | null
   ru: { title: string; desc: string }; en: { title: string; desc: string }
 }
 export type Skill = { name: string; category: 'backend'|'frontend'|'tools' }

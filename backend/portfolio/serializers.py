@@ -42,7 +42,7 @@ class ServiceSerializer(serializers.ModelSerializer):
     en = serializers.SerializerMethodField()
     class Meta:
         model = Service
-        fields = ("slug", "icon", "stack", "ru", "en")
+        fields = ("slug", "icon", "stack", "price_from", "ru", "en")
     def get_ru(self, obj):
         return {"title": obj.title_ru, "desc": obj.desc_ru}
     def get_en(self, obj):
