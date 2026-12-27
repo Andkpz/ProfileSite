@@ -11,7 +11,7 @@ export type ProjectContent = {
 }
 export type Project = {
   slug: string; name: string; type: string; theme: string; stack: string[]
-  image_url: string; github_url: string; demo_url: string
+  photos: string[]; image_url: string; github_url: string; demo_url: string
   ru: ProjectContent; en: ProjectContent
 }
 export type Service = {

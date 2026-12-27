@@ -9,6 +9,18 @@ class PortfolioAPITests(TestCase):
     def setUpTestData(cls):
         call_command("seed_portfolio", verbosity=0)
 
+    def test_photo_visibility_and_order(self):
+        project = Project.objects.get(slug="maincinema")
+        photo = project.photos.get()
+        other = project.photos.create(image=photo.image.name, order=1)
+        urls = self.client.get("/api/v1/projects/maincinema/").json()["photos"]
+        self.assertEqual(urls, [f"/api/photos/{photo.pk}", f"/api/photos/{other.pk}"])
+        path = f"/api/v1/photos/{photo.pk}/"
+        self.assertEqual(self.client.get(path)["Content-Type"], "image/png")
+        project.is_published = False
+        project.save()
+        self.assertEqual(self.client.get(path).status_code, 404)
+
     def test_seed_and_bilingual_api(self):
         r = self.client.get("/api/v1/portfolio/")
         self.assertEqual(r.status_code, 200)

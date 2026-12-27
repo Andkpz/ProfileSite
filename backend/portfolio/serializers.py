@@ -20,11 +20,16 @@ class ProfileSerializer(serializers.ModelSerializer):
         return self.localized(obj, "en")
 
 class ProjectSerializer(serializers.ModelSerializer):
+    photos = serializers.SerializerMethodField()
+
+    def get_photos(self, obj):
+        return [f"/api/photos/{photo.pk}" for photo in obj.photos.all()]
+
     ru = serializers.SerializerMethodField()
     en = serializers.SerializerMethodField()
     class Meta:
         model = Project
-        fields = ("slug", "name", "type", "theme", "stack", "image_url", "github_url", "demo_url", "ru", "en")
+        fields = ("slug", "name", "type", "theme", "stack", "image_url", "photos", "github_url", "demo_url", "ru", "en")
     def localized(self, obj, lang):
         return {field: getattr(obj, f"{field}_{lang}") for field in ("short", "problem", "solution", "role", "features", "flow", "note")}
     def get_ru(self, obj):

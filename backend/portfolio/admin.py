@@ -1,5 +1,7 @@
+from django import forms
+from django.core.validators import FileExtensionValidator
 from django.contrib import admin
-from .models import Profile, Project, Service, Skill
+from .models import Profile, Project, Service, Skill, ProjectPhoto
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
@@ -14,8 +16,21 @@ class ProfileAdmin(admin.ModelAdmin):
     def has_delete_permission(self, request, obj=None):
         return False
 
+class PhotoForm(forms.ModelForm):
+    image = forms.ImageField(label="Фото", widget=forms.FileInput, validators=[
+        FileExtensionValidator(["png", "jpg", "jpeg", "webp", "gif", "avif"])
+    ])
+
+
+class PhotoInline(admin.TabularInline):
+    model = ProjectPhoto
+    form = PhotoForm
+    extra = 1
+
+
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
+    inlines = [PhotoInline]
     list_display = ("name", "type", "order", "is_published", "updated_at")
     list_editable = ("order", "is_published")
     list_filter = ("is_published", "theme")

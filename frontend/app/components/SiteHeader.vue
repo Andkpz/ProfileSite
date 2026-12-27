@@ -10,7 +10,7 @@ const alt = computed(()=>routeFor(props.lang==='ru'?'en':'ru',props.path || '/')
 <template>
 <header class="header">
   <div class="shell header-inner">
-    <NuxtLink :to="home" class="brand" aria-label="Portfolio home"><span class="brand-symbol">d<span>.</span></span><span>dev<span class="brand-dim">/portfolio</span></span></NuxtLink>
+    <NuxtLink :to="home" class="brand" :aria-label="lang === 'ru' ? 'Главная' : 'Home'"><span class="brand-symbol">d<span>.</span></span></NuxtLink>
     <nav class="nav" :class="{open: menu}" aria-label="Navigation">
       <NuxtLink v-for="(label,i) in c.nav" :key="label" :to="home+'#'+['projects','services','about'][i]" @click="menu=false">{{label}}</NuxtLink>
       <NuxtLink v-if="portfolio?.articles?.length" :to="routeFor(lang,'/articles')" @click="menu=false">{{lang==='ru'?'Статьи':'Articles'}}</NuxtLink>

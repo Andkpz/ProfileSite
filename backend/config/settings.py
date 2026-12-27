@@ -96,3 +96,5 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_SSL_REDIRECT = flag("DJANGO_SECURE_SSL_REDIRECT", "1")
     SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "0"))
+MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_URL = "/media/"

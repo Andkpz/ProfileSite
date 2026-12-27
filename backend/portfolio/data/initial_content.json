@@ -22,6 +22,7 @@
   "projects": [
     {
       "slug": "phishing-detector",
+      "github_url": "https://github.com/Andkpz/GoFishing",
       "name": "Phishing URL Detector",
       "type": "Security / Backend",
       "theme": "security",
@@ -72,6 +73,7 @@
     },
     {
       "slug": "customer-classifier",
+      "github_url": "https://github.com/Andkpz/FlaskML",
       "name": "Customer Request Classifier",
       "type": "Machine Learning / NLP",
       "theme": "ml",
@@ -122,6 +124,7 @@
     },
     {
       "slug": "maincinema",
+      "github_url": "https://github.com/Andkpz/MainCinema",
       "name": "MainCinema",
       "type": "Full-stack / Web",
       "theme": "cinema",

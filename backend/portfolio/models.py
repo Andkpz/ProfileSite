@@ -133,3 +133,14 @@ class Article(models.Model):
 
     def __str__(self):
         return self.title_ru
+
+
+class ProjectPhoto(models.Model):
+    project = models.ForeignKey(Project, related_name="photos", on_delete=models.CASCADE)
+    image = models.ImageField("Фото", upload_to="projects/")
+    order = models.PositiveIntegerField("Порядок", default=0)
+
+    class Meta:
+        ordering = ["order", "pk"]
+        verbose_name = "Фотография"
+        verbose_name_plural = "Фотографии проекта"

@@ -6,3 +6,4 @@ whitenoise>=6.9,<7
 
 markdown-it-py>=4.4,<5
 Pygments>=2.21,<3
+Pillow>=11,<14

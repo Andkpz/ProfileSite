@@ -50,8 +50,8 @@ usePortfolioHead(()=>props.lang,()=>'/')
   <div class="section-head"><div><div class="section-kicker">/ PORTFOLIO</div><h2>{{c.works}}</h2></div><p>{{c.worksDesc}}</p></div>
   <div class="projects-grid">
     <article v-for="project in projects" :key="project.slug" class="project-card">
-      <NuxtLink :to="routeFor(lang,'/projects/'+project.slug)" class="project-image-link" :aria-label="project.name"><ProjectVisual :theme="project.theme" :label="project.image_url ? project.name : c.demo" :image="project.image_url"/></NuxtLink>
-      <div class="project-body"><span class="project-type">{{project.type}}</span><h3><NuxtLink :to="routeFor(lang,'/projects/'+project.slug)">{{project.name}}</NuxtLink></h3><p>{{project[lang].short}}</p><div class="tags"><span v-for="tag in project.stack" :key="tag">{{tag}}</span></div><NuxtLink class="case-link" :to="routeFor(lang,'/projects/'+project.slug)">{{c.case}} <span>+</span></NuxtLink></div>
+      <NuxtLink :to="routeFor(lang,'/projects/'+project.slug)" class="project-image-link" :aria-label="project.name"><ProjectVisual :theme="project.theme" :label="(project.photos[0] || project.image_url) ? project.name : c.demo" :image="(project.photos[0] || project.image_url)"/></NuxtLink>
+      <div class="project-body"><span class="project-type">{{project.type}}</span><h3><NuxtLink :to="routeFor(lang,'/projects/'+project.slug)">{{project.name}}</NuxtLink></h3><p>{{project[lang].short}}</p><div class="tags"><span v-for="tag in project.stack" :key="tag">{{tag}}</span></div><ProjectLinks :project="project" :lang="lang"/><NuxtLink class="case-link" :to="routeFor(lang,'/projects/'+project.slug)">{{c.case}} <span>+</span></NuxtLink></div>
     </article>
   </div>
 </section>

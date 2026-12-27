@@ -1,3 +1,6 @@
+from django.http import FileResponse
+from django.shortcuts import get_object_or_404
+from .models import ProjectPhoto
 from .articles import ArticleSerializer, published_articles
 from rest_framework import generics, viewsets
 from rest_framework.exceptions import APIException
@@ -21,7 +24,7 @@ class ProfileView(APIView):
         return Response(ProfileSerializer(profile_instance()).data)
 
 class ProjectViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Project.objects.filter(is_published=True)
+    queryset = Project.objects.filter(is_published=True).prefetch_related("photos")
     serializer_class = ProjectSerializer
     lookup_field = "slug"
 
@@ -38,8 +41,13 @@ class PortfolioView(APIView):
         return Response({
             "articles": ArticleSerializer(published_articles(), many=True).data,
             "profile": ProfileSerializer(profile_instance()).data,
-            "projects": ProjectSerializer(Project.objects.filter(is_published=True), many=True).data,
+            "projects": ProjectSerializer(Project.objects.filter(is_published=True).prefetch_related("photos"), many=True).data,
             "services": ServiceSerializer(Service.objects.filter(is_published=True), many=True).data,
             "skills": SkillSerializer(Skill.objects.filter(is_published=True), many=True).data,
         })
 
+
+
+def project_photo(request, pk):
+    photo = get_object_or_404(ProjectPhoto, pk=pk, project__is_published=True)
+    return FileResponse(photo.image.open("rb"))
